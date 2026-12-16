@@ -14,14 +14,26 @@ down here; everything else is listed as unknown so it is not invented later.
 | Pan/tilt | 5-wire shared-coil, phases 53/52/47/46, select GPIO 80 | vendor `gpio-motor.ko` `.data`, then `gpio-motors` on the board |
 | Axis select | inverted (`ptz_select_invert 1`) | `20 0` moves pan, `0 20` moves tilt only with this value |
 | Coil polarity | active-high (default) | motors turn with `ptz_coil_active` unset |
+| Fill lamp | GPIO 15, `set` lights it, `clear` turns it off | GPIO sweep on the board, then `gpio set/clear 15` |
+| IR LED | GPIO 14 | vendor dn_switch log `ir_led_gpio_port 14`; toggling it does not light the fill lamp |
+| IR-cut | GPIO 78, `set` = night, `clear` = day (relay audible) | vendor dn_switch log `ir_cut_gpio_port 78`; `gpio set/clear 78` on the board |
+| Lamps off at boot | `muxes.sh` drives GPIO 15 and 14 low | script placed in `/usr/share/openipc/muxes.sh` on the board, rebooted; lamp stays dark until majestic takes over |
+
+## Night mode
+
+`customizer.sh` sets `nightMode.irCut auto`, `irCutPin1 78`, `backlightPin 15`,
+`lightMonitor true`, `autoNightGain 8` / `autoDayGain 4`, and
+`autoNightDelay` / `autoDayDelay` 8 s. Day/night cannot be decided on exposure
+exhaustion: the driver reports a loose exposure ceiling (333 s), so
+`nightMode.autoNightGain` is what makes the switch happen -- daylight sits at
+about 2x (`night_auto_gain_milli 2049`), the dark well above it.
 
 ## Not mapped yet
 
-Wi-Fi chip and its power GPIO, IR-cut pins, IR LED, speaker, reset button,
-status LEDs, light sensor. Do not add `general/overlay/etc/wireless/usb` or
-`gpio.conf` entries for them until they are measured -- the sibling
-`ssc325_lite_mercury-ms200c` has guesses for some of these and they do not
-carry over.
+Wi-Fi chip and its power GPIO, speaker, reset button, status LEDs, light
+sensor. Do not add `general/overlay/etc/wireless/usb` or `gpio.conf` entries
+for them until they are measured -- the sibling `ssc325_lite_mercury-ms200c`
+has guesses for some of these and they do not carry over.
 
 ## What this device needs outside this directory
 
