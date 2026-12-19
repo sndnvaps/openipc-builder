@@ -34,9 +34,9 @@ well above it.
 
 The driver used to report an exposure ceiling of 333 s -- a units bug, the
 value is microseconds -- so exposure exhaustion could never fire; the review
-fixed it to 0.333 s. The gain thresholds above are what was measured on the
-board; whether the exposure-exhaustion path switches as well has not been
-re-checked since that fix.
+fixed it to 0.333 s. Re-checked after that fix: covering the lens brings the
+lamp on and the picture to black and white in about 8 s, and uncovering it
+returns to day in the same time.
 
 ## Web UI PTZ
 
